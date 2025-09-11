@@ -32,7 +32,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
         errors.put("Errors", exceptionalErrors);
 
-        return  new ResponseEntity<>(errors, status);
+        return new ResponseEntity<>(errors, status);
     }
 
     @ExceptionHandler(NotFoundException.class)
