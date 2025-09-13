@@ -28,17 +28,6 @@ public class AuthService {
 
     @Transactional
     public RegisterResponse register(RegisterRequest registerRequest){
-        if(registerRequest.username() == null || registerRequest.username().isEmpty()){
-            throw new InvalidCredentialsException("Username is empty");
-        }
-
-        if(registerRequest.password() == null || registerRequest.password().isEmpty()){
-            throw new InvalidCredentialsException("Password is empty");
-        }
-
-        if(userRepository.existsByUsername(registerRequest.username())) {
-            throw new ResourceNotFoundException("Username is already in use");
-        }
 
         User u = new User();
         u.setUsername(registerRequest.username());
